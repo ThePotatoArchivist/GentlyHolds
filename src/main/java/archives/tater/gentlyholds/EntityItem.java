@@ -159,6 +159,10 @@ public class EntityItem extends Item {
     public static @Nullable Entity fakeEntityOf(TypedEntityData<EntityType<?>> entityData, Level level) {
         var entity = entityOf(entityData, level);
         if (entity == null) return null;
+        entity.setXRot(0);
+        entity.setYRot(0);
+        entity.setYBodyRot(0);
+        entity.setYHeadRot(0);
         entity.setId(-1);
         return entity;
     }

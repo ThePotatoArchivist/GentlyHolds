@@ -28,7 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.equipment.Equippable;
 
 import org.jspecify.annotations.Nullable;
@@ -85,7 +85,7 @@ public class GentlyHolds implements ModInitializer {
 						if (!CONFIG.creativeTab) return;
 						BuiltInRegistries.CREATIVE_MODE_TAB.get(CreativeModeTabs.SPAWN_EGGS).stream()
 								.flatMap(holder -> holder.value().getDisplayItems().stream())
-								.map(SpawnEggItem::getType)
+								.map(TypedEntityData::getType)
 								.filter(Objects::nonNull)
 								.filter(type -> !BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).is(ConventionalEntityTypeTags.BOSSES))
 								.forEach(type -> entries.accept(EntityItem.fromType(type)));
